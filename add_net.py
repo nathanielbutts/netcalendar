@@ -1,125 +1,138 @@
 #!/usr/bin/env python3
-"""Interactively append a net to the Net Tracking Calendar nets.json file.
+"""Add a dated, time-zone-aware net to nets.json. Python 3.9+.
 
-Usage: python3 add_net.py [path/to/nets.json]
-Times are entered and saved in UTC. Weekdays: Sunday=0 ... Saturday=6.
+The stored schedule uses its specified IANA time zone and local calendar date.
+UTC occurrences are calculated when displayed, accounting for DST.
 """
 import json
-import re
 import sys
 import uuid
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-DAYS = ('Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat')
+DAYS = ('Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday')
 MODES = ('SSB', 'FM', 'Digital', 'CW')
+ZONES = ('UTC', 'America/Chicago', 'America/New_York', 'America/Denver',
+         'America/Los_Angeles', 'America/Phoenix', 'Pacific/Honolulu')
 
 
-def prompt(label, default=None, required=False):
-    suffix = f' [{default}]' if default is not None else ''
+def ask(text, default=None, required=False):
     while True:
-        value = input(f'{label}{suffix}: ').strip()
-        if value:
-            return value
+        answer = input(f'{text}' + (f' [{default}]' if default is not None else '') + ': ').strip()
+        if answer:
+            return answer
         if default is not None:
             return str(default)
         if not required:
             return ''
-        print('  This field is required.')
+        print('  Required input.')
 
 
-def choose(label, choices):
-    print(f'\n{label}')
-    for index, option in enumerate(choices, 1):
-        print(f'  {index}. {option}')
+def menu(label, options):
+    print('\n' + label)
+    for i, opt in enumerate(options, 1):
+        print(f' {i}. {opt}')
     while True:
-        answer = prompt('Choose number')
-        if answer.isdigit() and 1 <= int(answer) <= len(choices):
-            return int(answer) - 1
-        print('  Enter a listed number.')
+        raw = ask('Number', required=True)
+        if raw.isdigit() and 1 <= int(raw) <= len(options):
+            return int(raw) - 1
+        print('  Choose a listed number.')
 
 
-def get_time():
+def start_input():
     while True:
-        value = prompt('Start time UTC (HH:MM)', required=True)
-        if re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d', value):
-            return value
-        print('  Use 24-hour UTC time, e.g. 23:30.')
-
-
-def get_duration():
+        raw_date = ask('First date (YYYY-MM-DD)', date.today().isoformat())
+        try:
+            date.fromisoformat(raw_date)
+            break
+        except ValueError:
+            print('  Use a valid date (YYYY-MM-DD).')
     while True:
-        value = prompt('Duration in minutes', 60)
-        if value.isdigit() and 1 <= int(value) <= 1440:
-            return int(value)
-        print('  Enter a whole number between 1 and 1440.')
+        time_str = ask('Start clock time (24-hour HH:MM)', '19:00')
+        try:
+            datetime.strptime(time_str, '%H:%M')
+            if len(time_str) == 5:
+                break
+        except ValueError:
+            pass
+        print('  Use HH:MM, for example 19:30.')
+    zone_idx = menu('Time zone:', ZONES + ('Other IANA zone',))
+    while True:
+        zone = ZONES[zone_idx] if zone_idx < len(ZONES) else ask('IANA time zone', required=True)
+        try:
+            tz = ZoneInfo(zone)
+            break
+        except ZoneInfoNotFoundError:
+            print('  Unknown zone. Install Python tzdata if system time-zone data is missing.')
+    naive = datetime.fromisoformat(f'{raw_date}T{time_str}')
+    # Nonexistent spring-forward times do not round-trip; choose a valid time.
+    while True:
+        start = naive.replace(tzinfo=tz, fold=0)
+        if start.astimezone(timezone.utc).astimezone(tz).replace(tzinfo=None) == naive:
+            break
+        time_str = ask('Time does not exist due to DST; enter another HH:MM', required=True)
+        try:
+            naive = datetime.fromisoformat(f'{raw_date}T{time_str}')
+        except ValueError:
+            print('  Invalid clock time.')
+    print('  First occurrence in UTC:', start.astimezone(timezone.utc).strftime('%Y-%m-%d %H:%M UTC'))
+    return raw_date, time_str, zone
 
 
-def get_recurrence():
-    choice = choose('Repeat schedule:', ('Daily', 'Selected weekdays', 'Nth weekday of month'))
-    if choice == 0:
+def recurrence_input():
+    i = menu('Recurrence:', ('Once (selected date only)', 'Daily', 'Selected weekdays', 'Nth weekday of month'))
+    if i == 0:
+        return {'type': 'once'}
+    if i == 1:
         return {'type': 'daily'}
-    if choice == 1:
-        print('  Weekdays: ' + ', '.join(f'{i}={d}' for i, d in enumerate(DAYS)))
+    if i == 2:
+        print(' '.join(f'{i}={x[:3]}' for i, x in enumerate(DAYS)))
         while True:
-            raw = prompt('Days (comma-separated, e.g. 1,3,5)', required=True)
-            parts = [p.strip() for p in raw.split(',')]
-            if all(p in '0123456' and len(p) == 1 for p in parts):
+            raw = ask('Days, comma separated (Sunday=0)', required=True)
+            parts = [x.strip() for x in raw.split(',')]
+            if parts and all(x in tuple(str(n) for n in range(7)) for x in parts):
                 return {'type': 'weekdays', 'days': sorted(set(map(int, parts)))}
-            print('  Use values 0 through 6, separated by commas.')
-    ordinal_idx = choose('Week of month:', ('First', 'Second', 'Third', 'Fourth', 'Fifth (if present)', 'Last'))
-    weekday = choose('Day of week:', DAYS)
-    ordinal = (1, 2, 3, 4, 5, -1)[ordinal_idx]
-    return {'type': 'monthly', 'ordinal': ordinal, 'weekday': weekday}
+            print('  Enter comma-separated numbers from 0 through 6.')
+    nth = (1, 2, 3, 4, 5, -1)[menu('Week of month:', ('First', 'Second', 'Third', 'Fourth', 'Fifth if present', 'Last'))]
+    weekday = menu('Day of week:', DAYS)
+    return {'type': 'monthly', 'ordinal': nth, 'weekday': weekday}
 
 
 def main():
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name('nets.json')
-    if not path.is_file():
-        sys.exit(f'File not found: {path}\nPlace add_net.py beside nets.json or specify the path.')
-    try:
-        data = json.loads(path.read_text(encoding='utf-8'))
-    except (ValueError, OSError) as exc:
-        sys.exit(f'Cannot read JSON: {exc}')
-    if not isinstance(data, dict) or not isinstance(data.get('nets'), list):
-        sys.exit('Invalid file: expected an object with a "nets" array.')
-
-    print(f'\nAdd a net to {path}\n(All scheduling times/days are UTC.)\n')
-    name = prompt('Net name', required=True)
-    freq = prompt('Frequency / channel (e.g. 146.940 MHz)')
-    mode = MODES[choose('Mode:', MODES)]
-    start = get_time()
-    duration = get_duration()
-    recurrence = get_recurrence()
-    notes = prompt('Notes / PL tone / Winlink address')
-
-    record = {
-        'id': f'net-{uuid.uuid4().hex[:12]}',
-        'name': name,
-        'frequency': freq,
-        'mode': mode,
-        'notes': notes,
-        'startUtc': start,
-        'durationMinutes': duration,
-        'recurrence': recurrence,
-        'enabled': True,
-    }
-    print('\nNew entry:')
-    print(json.dumps(record, indent=2, ensure_ascii=False))
-    if prompt('Add this net? (y/N)', 'N').lower() not in ('y', 'yes'):
-        print('Cancelled; no changes made.')
+    payload = json.loads(path.read_text(encoding='utf-8'))
+    if not isinstance(payload, dict) or not isinstance(payload.get('nets'), list):
+        sys.exit('Invalid nets.json: expected an object containing a nets array.')
+    print('\nAdd a net. Date and weekdays refer to the net’s selected time zone.')
+    name = ask('Net name', required=True)
+    frequency = ask('Frequency/channel')
+    mode = MODES[menu('Mode:', MODES)]
+    start_date, start_time, zone = start_input()
+    while True:
+        duration_raw = ask('Duration (minutes)', '60')
+        if duration_raw.isdigit() and 1 <= int(duration_raw) <= 1440:
+            break
+        print('  Choose 1–1440 minutes.')
+    recurrence = recurrence_input()
+    notes = ask('Notes / tone / Winlink destination')
+    record = {'id': 'net-'+uuid.uuid4().hex[:12], 'name': name,
+              'frequency': frequency, 'mode': mode, 'notes': notes,
+              'startDate': start_date, 'startTime': start_time, 'timeZone': zone,
+              'durationMinutes': int(duration_raw), 'recurrence': recurrence, 'enabled': True}
+    print('\n'+json.dumps(record, indent=2))
+    if ask('Add this net? y/N', 'N').lower() not in ('y', 'yes'):
+        print('Cancelled.')
         return
-
-    data['nets'].append(record)
-    # Write to a temporary file and replace the original only after writing succeeds.
-    temp = path.with_name(path.name + '.tmp')
+    payload['nets'].append(record)
+    payload['version'] = 2
+    temp = path.with_name(path.name+'.tmp')
     try:
-        with temp.open('w', encoding='utf-8') as f:
-            json.dump(data, f, indent=2, ensure_ascii=False)
-            f.write('\n')
+        temp.write_text(json.dumps(payload, indent=2, ensure_ascii=False)+'\n', encoding='utf-8')
         temp.replace(path)
     finally:
         temp.unlink(missing_ok=True)
-    print(f'\nSaved! {len(data["nets"])} nets in {path}.')
+    print(f'Saved {path} ({len(payload["nets"])} nets).')
 
 
 if __name__ == '__main__':

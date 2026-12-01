@@ -1,85 +1,15 @@
 {
-  "version": 1,
+  "version": 2,
   "nets": [
-    {
-      "id": "KY Emergency Net",
-      "name": "KY Emergency Net",
-      "frequency": "3.9725",
-      "mode": "SSB",
-      "notes": "",
-      "startUtc": "23:30",
-      "durationMinutes": 30,
-      "recurrence": {
-        "type": "weekdays",
-        "days": [
-          1
-        ]
-      },
-      "enabled": true
-    },
-    {
-      "id": "Glasgow Net",
-      "name": "Glasgow KY4X",
-      "frequency": "146.940",
-      "mode": "FM",
-      "notes": "PL 114.8",
-      "startUtc": "01:00",
-      "durationMinutes": 30,
-      "recurrence": {
-        "type": "daily"
-      },
-      "enabled": true
-    },
-    {
-      "id": "net-e546adfe-b1d5-4db3-9675-d335d8acfca3",
-      "name": "Cane Valley Net",
-      "frequency": "146.640-",
-      "mode": "FM",
-      "notes": "PL 107.2",
-      "startUtc": "01:30",
-      "durationMinutes": 30,
-      "recurrence": {
-        "type": "daily"
-      },
-      "enabled": true
-    },
-    {
-      "id": "net-0655fb70-829f-4346-ba7c-84a5b054a994",
-      "name": "KCARC",
-      "frequency": "147.330",
-      "mode": "FM",
-      "notes": "107.2",
-      "startUtc": "02:00",
-      "durationMinutes": 60,
-      "recurrence": {
-        "type": "daily"
-      },
-      "enabled": true
-    },
-    {
-      "id": "net-f83adcbe-bb51-45f8-a651-1b4b7f4f7af7",
-      "name": "WC Simplex",
-      "frequency": "146.430",
-      "mode": "FM",
-      "notes": "",
-      "startUtc": "00:30",
-      "durationMinutes": 60,
-      "recurrence": {
-        "type": "weekdays",
-        "days": [
-          3,
-          6
-        ]
-      },
-      "enabled": true
-    },
     {
       "id": "net-06f9858c-8123-474a-b15f-bd7f1c9ea32c",
       "name": "Winlink Wednesday ICS-213",
       "frequency": "KN4LQN",
       "mode": "Digital",
       "notes": "Subject: Winlink Wednesday Check-In\nMessage body: call sign, first name, city or town, county, state (HF or VHF, etc.)\n\nhttps://winlinkwednesday.net/reminder.html\n",
-      "startUtc": "13:00",
+      "startDate": "2000-01-01",
+      "startTime": "13:00",
+      "timeZone": "UTC",
       "durationMinutes": 1440,
       "recurrence": {
         "type": "monthly",
@@ -94,7 +24,9 @@
       "frequency": "",
       "mode": "Digital",
       "notes": "To: KN4LQN\nSubject: Winlink Wednesday Check-In\nMessage body:\ncall sign, first name, city or town, county, state (HF or VHF, etc.)\nStandard check-in message body example:\nKW6GB, Greg, Front Royal, Warren, VA (HF)\nWeather Snapshot on 2nd line",
-      "startUtc": "13:00",
+      "startDate": "2000-01-01",
+      "startTime": "13:00",
+      "timeZone": "UTC",
       "durationMinutes": 1440,
       "recurrence": {
         "type": "monthly",
@@ -109,7 +41,9 @@
       "frequency": "",
       "mode": "Digital",
       "notes": "To: KN4LQN\nSubject: Winlink Wednesday Check-In\nMessage body:\ncall sign, first name, city or town, county, state (HF or VHF, etc.)\nStandard check-in message body example:\nKW6GB, Greg, Front Royal, Warren, VA (HF)",
-      "startUtc": "13:00",
+      "startDate": "2000-01-01",
+      "startTime": "13:00",
+      "timeZone": "UTC",
       "durationMinutes": 1440,
       "recurrence": {
         "type": "monthly",
@@ -124,7 +58,9 @@
       "frequency": "",
       "mode": "Digital",
       "notes": "To: KN4LQN\nSubject: Winlink Wednesday Check-In\nMessage body:\ncall sign, first name, city or town, county, state (HF or VHF, etc.)\nStandard check-in message body example:\nKW6GB, Greg, Front Royal, Warren, VA (HF)",
-      "startUtc": "13:00",
+      "startDate": "2000-01-01",
+      "startTime": "13:00",
+      "timeZone": "UTC",
       "durationMinutes": 1440,
       "recurrence": {
         "type": "monthly",
@@ -134,227 +70,14 @@
       "enabled": true
     },
     {
-      "id": "net-ef59a182-39ab-4089-9a5f-bb614228f0fa",
-      "name": "Simpson County Net",
-      "frequency": "147.135+",
-      "mode": "FM",
-      "notes": "PL136.5",
-      "startUtc": "00:00",
-      "durationMinutes": 30,
-      "recurrence": {
-        "type": "weekdays",
-        "days": [
-          4
-        ]
-      },
-      "enabled": true
-    },
-    {
-      "id": "net-4e8cb82c-9a98-49a5-924b-20ec41df702a",
-      "name": "ARES Simpson County",
-      "frequency": "442.200",
-      "mode": "FM",
-      "notes": "PL77.0",
-      "startUtc": "00:30",
-      "durationMinutes": 30,
-      "recurrence": {
-        "type": "weekdays",
-        "days": [
-          4
-        ]
-      },
-      "enabled": true
-    },
-    {
-      "id": "net-a0617f5f-302a-4173-9b73-50ed0bcc39cd",
-      "name": "Heart Healthcare Coalition",
-      "frequency": "147.330",
-      "mode": "FM",
-      "notes": "",
-      "startUtc": "13:30",
-      "durationMinutes": 60,
-      "recurrence": {
-        "type": "monthly",
-        "ordinal": 1,
-        "weekday": 2
-      },
-      "enabled": true
-    },
-    {
-      "id": "net-b086ca95a5c6",
-      "name": "WCKY ARES",
-      "frequency": "147.165",
-      "mode": "FM",
-      "notes": "",
-      "startUtc": "00:30",
-      "durationMinutes": 60,
-      "recurrence": {
-        "type": "weekdays",
-        "days": [
-          5
-        ]
-      },
-      "enabled": true
-    },
-    {
-      "id": "net-ea917117eb93",
-      "name": "WC 10m Net",
-      "frequency": "28.460",
-      "mode": "SSB",
-      "notes": "",
-      "startUtc": "01:00",
-      "durationMinutes": 30,
-      "recurrence": {
-        "type": "weekdays",
-        "days": [
-          1
-        ]
-      },
-      "enabled": true
-    },
-    {
-      "id": "net-9aaca98ba989",
-      "name": "FL Winlink Net",
-      "frequency": "W4AKH",
-      "mode": "Digital",
-      "notes": "TO: W4AKH \nSUBJECT LINE: FL WL NET, first name, city, State** abbreviation, Mode (VARA HF, VARA FM , ARDOP, PACKET , telnet (spell correctly)  etc,\nOptional in Subject line ( 80 characters MAX):\nEmergency Power types: BAT, GEN,SOL ) BAT (Battery) , GEN (generator charging, or use), GRID , SOL (Solar charging battery) \nHow sent : P2P (if p2p)  RMS station and path -  RO (if Radio Only)  or spell out RADIO ONLY.\n*ARRL Field Days:  add in  FD*   or  WFD*  include asterist.\n**Countries can be spelled out - or we can use your call sign prefix (let us know if we miss your country)\nEXAMPLE SUBJECT LINE:  FL WL NET, RUTH, FT PIERCE,FL,VARA HF,P2P, RMS KG4ORQ, RO ,FD* or WFD*,Power type: BAT,GEN,SOL",
-      "startUtc": "00:00",
-      "durationMinutes": 1440,
-      "recurrence": {
-        "type": "weekdays",
-        "days": [
-          5
-        ]
-      },
-      "enabled": true
-    },
-    {
-      "id": "net-1637a849c4d0",
-      "name": "KY Winlink Net",
-      "frequency": "AF4Y",
-      "mode": "Digital",
-      "notes": "Standard Winlink Checkin format",
-      "startUtc": "00:00",
-      "durationMinutes": 1440,
-      "recurrence": {
-        "type": "weekdays",
-        "days": [
-          2
-        ]
-      },
-      "enabled": true
-    },
-    {
-      "id": "net-c8c571e7-d4b2-4b60-a6ee-6f7c9560e56b",
-      "name": "Monroe County",
-      "frequency": "146.775",
-      "mode": "FM",
-      "notes": "PL 151.4",
-      "startUtc": "01:30",
-      "durationMinutes": 60,
-      "recurrence": {
-        "type": "weekdays",
-        "days": [
-          0
-        ]
-      },
-      "enabled": true
-    },
-    {
-      "id": "net-88d669cc-66a3-4fde-aaf6-545a3476e59a",
-      "name": "9th Region Traffic Net",
-      "frequency": "3.555",
-      "mode": "SSB",
-      "notes": "",
-      "startUtc": "00:45",
-      "durationMinutes": 60,
-      "recurrence": {
-        "type": "daily"
-      },
-      "enabled": true
-    },
-    {
-      "id": "net-760cb9e2-c267-42e0-a23b-9c088b4afb76",
-      "name": "9th Region NTS Net",
-      "frequency": "3.555",
-      "mode": "SSB",
-      "notes": "",
-      "startUtc": "02:30",
-      "durationMinutes": 60,
-      "recurrence": {
-        "type": "daily"
-      },
-      "enabled": true
-    },
-    {
-      "id": "net-8ef82c9a-8624-49b2-b826-ff1240bec2ff",
-      "name": "9th Region Late Night",
-      "frequency": "7.280",
-      "mode": "SSB",
-      "notes": "",
-      "startUtc": "06:00",
-      "durationMinutes": 60,
-      "recurrence": {
-        "type": "weekdays",
-        "days": [
-          1,
-          3,
-          5
-        ]
-      },
-      "enabled": true
-    },
-    {
-      "id": "net-9a9b8502-cf7d-4b99-ac8e-12834c34f445",
-      "name": "9th Region Inter State Traffic",
-      "frequency": "7.280",
-      "mode": "SSB",
-      "notes": "",
-      "startUtc": "21:00",
-      "durationMinutes": 60,
-      "recurrence": {
-        "type": "daily"
-      },
-      "enabled": true
-    },
-    {
-      "id": "net-70a12701-6636-4a40-8a8d-4dd289de736a",
-      "name": "Central Area Net",
-      "frequency": "3.552, 7.052, 7108",
-      "mode": "SSB",
-      "notes": "",
-      "startUtc": "02:30",
-      "durationMinutes": 60,
-      "recurrence": {
-        "type": "daily"
-      },
-      "enabled": true
-    },
-    {
-      "id": "net-7d3a2c82-d411-462d-8566-6965507a75e2",
-      "name": "Central Area Net",
-      "frequency": "14.345",
-      "mode": "SSB",
-      "notes": "Alternate Frequency is 7240 kHz at bottom of the hour or before. Alternate 40 meter frequency is 7.233.",
-      "startUtc": "20:00",
-      "durationMinutes": 60,
-      "recurrence": {
-        "type": "weekdays",
-        "days": [
-          1,
-          3,
-          5
-        ]
-      },
-      "enabled": true
-    },
-    {
       "id": "net-b76abf57-bcb2-4df9-9951-f9941856a283",
       "name": "Kentucky CW Net",
       "frequency": "3.537",
       "mode": "CW",
       "notes": "",
-      "startUtc": "01:00",
+      "startDate": "2000-01-01",
+      "startTime": "01:00",
+      "timeZone": "UTC",
       "durationMinutes": 60,
       "recurrence": {
         "type": "daily"
@@ -367,20 +90,9 @@
       "frequency": "7.242",
       "mode": "SSB",
       "notes": "",
-      "startUtc": "12:00",
-      "durationMinutes": 60,
-      "recurrence": {
-        "type": "daily"
-      },
-      "enabled": true
-    },
-    {
-      "id": "net-94ff4455-246e-4abb-9726-42ba2d61e3d7",
-      "name": "Astronomy Hams Net",
-      "frequency": "3.845",
-      "mode": "SSB",
-      "notes": "",
-      "startUtc": "02:00",
+      "startDate": "2000-01-01",
+      "startTime": "12:00",
+      "timeZone": "UTC",
       "durationMinutes": 60,
       "recurrence": {
         "type": "daily"
@@ -393,7 +105,9 @@
       "frequency": "3.907",
       "mode": "SSB",
       "notes": "",
-      "startUtc": "23:00",
+      "startDate": "2000-01-01",
+      "startTime": "23:00",
+      "timeZone": "UTC",
       "durationMinutes": 60,
       "recurrence": {
         "type": "daily"
@@ -406,7 +120,9 @@
       "frequency": "7.122",
       "mode": "CW",
       "notes": "• Core FISTS Frequencies: General FISTS activity and calling frequencies across bands include:\n\t• 80m: 1.808 MHz / 3.558 MHz\n\t• 40m: 7.028 MHz / 7.058 MHz\n\t• 20m: 14.058 MHz\n\t• 15m: 21.058 MHz (and 21.158 MHz Novice segment)",
-      "startUtc": "00:00",
+      "startDate": "2000-01-01",
+      "startTime": "00:00",
+      "timeZone": "UTC",
       "durationMinutes": 60,
       "recurrence": {
         "type": "daily"
@@ -414,36 +130,176 @@
       "enabled": true
     },
     {
-      "id": "net-a458eddf-390b-4ac0-b479-1a770349fdaf",
-      "name": "Salvation Army Team Emergency Radio Network",
-      "frequency": "14.325",
-      "mode": "SSB",
+      "id": "net-a1c390d79610",
+      "name": "Glasgow Net",
+      "frequency": "146.940",
+      "mode": "FM",
+      "notes": "PL114.8",
+      "startDate": "2026-11-30",
+      "startTime": "20:00",
+      "timeZone": "America/Chicago",
+      "durationMinutes": 60,
+      "recurrence": {
+        "type": "daily"
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-394c995ddac4",
+      "name": "Cane Valley Net",
+      "frequency": "146.640",
+      "mode": "FM",
+      "notes": "Negative offset, PL107.2",
+      "startDate": "2026-11-30",
+      "startTime": "20:30",
+      "timeZone": "America/Chicago",
+      "durationMinutes": 30,
+      "recurrence": {
+        "type": "daily"
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-565250f51235",
+      "name": "SCKY Simplex",
+      "frequency": "146.430",
+      "mode": "FM",
       "notes": "",
-      "startUtc": "15:30",
+      "startDate": "2026-12-01",
+      "startTime": "19:30",
+      "timeZone": "America/Chicago",
       "durationMinutes": 60,
       "recurrence": {
         "type": "weekdays",
         "days": [
-          1,
-          3,
+          2,
           5
         ]
       },
       "enabled": true
     },
     {
-      "id": "net-b3da1c0d-0287-42be-9bd2-9af1220ca3d7",
-      "name": "Salvation Army Team Emergency Radio Network (SATERN)",
-      "frequency": "14.320",
-      "mode": "SSB",
+      "id": "net-0c3e166f3278",
+      "name": "KY Winlink Net",
+      "frequency": "",
+      "mode": "Digital",
       "notes": "",
-      "startUtc": "15:30",
+      "startDate": "2026-11-30",
+      "startTime": "19:00",
+      "timeZone": "America/Chicago",
+      "durationMinutes": 1440,
+      "recurrence": {
+        "type": "weekdays",
+        "days": [
+          1
+        ]
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-a9d7d4e60a7b",
+      "name": "WCKY ARES Net",
+      "frequency": "147.165",
+      "mode": "FM",
+      "notes": "Go back and figure out tactical vs normal",
+      "startDate": "2026-12-03",
+      "startTime": "19:30",
+      "timeZone": "America/Chicago",
       "durationMinutes": 60,
       "recurrence": {
         "type": "weekdays",
         "days": [
-          6
+          4
         ]
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-bc159094587e",
+      "name": "Logan County Net",
+      "frequency": "145.450",
+      "mode": "FM",
+      "notes": "PL77.0",
+      "startDate": "2026-12-03",
+      "startTime": "20:00",
+      "timeZone": "America/Chicago",
+      "durationMinutes": 60,
+      "recurrence": {
+        "type": "weekdays",
+        "days": [
+          4
+        ]
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-bae8a2ffd27c",
+      "name": "SCKY 10m Net",
+      "frequency": "28.460",
+      "mode": "SSB",
+      "notes": "",
+      "startDate": "2026-12-06",
+      "startTime": "20:00",
+      "timeZone": "America/Chicago",
+      "durationMinutes": 60,
+      "recurrence": {
+        "type": "weekdays",
+        "days": [
+          0
+        ]
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-a4fbaa515b79",
+      "name": "Simpson County Net",
+      "frequency": "147.135",
+      "mode": "FM",
+      "notes": "PL136.5",
+      "startDate": "2026-12-02",
+      "startTime": "19:00",
+      "timeZone": "America/Chicago",
+      "durationMinutes": 30,
+      "recurrence": {
+        "type": "weekdays",
+        "days": [
+          2
+        ]
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-154ccd24653a",
+      "name": "Simpson County ARES Net",
+      "frequency": "442.200",
+      "mode": "FM",
+      "notes": "PL77.0",
+      "startDate": "2026-12-02",
+      "startTime": "19:30",
+      "timeZone": "America/Chicago",
+      "durationMinutes": 30,
+      "recurrence": {
+        "type": "weekdays",
+        "days": [
+          2
+        ]
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-c42f8c88f571",
+      "name": "HEART Healthcare Coalition",
+      "frequency": "147.330",
+      "mode": "FM",
+      "notes": "PL107.2",
+      "startDate": "2026-12-01",
+      "startTime": "08:30",
+      "timeZone": "America/Chicago",
+      "durationMinutes": 30,
+      "recurrence": {
+        "type": "monthly",
+        "ordinal": 1,
+        "weekday": 2
       },
       "enabled": true
     }

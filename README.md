@@ -1,52 +1,40 @@
-# Net Tracking Calendar
+# Net Tracking Calendar — time-zone-aware edition
 
-A static, client-side net schedule for GitHub Pages. No build tools, backend, or dependencies.
+Static calendar for GitHub Pages at https://nathanielbutts.github.io/netcalendar/.
 
-## Deployment
+## Schedule file format (v2)
 
-1. Create or use the GitHub repository `nathanielbutts/netcalendar`.
-2. Upload `index.html` and `nets.json` to the root of the repository.
-3. In **Settings → Pages**, set the publishing source to **Deploy from a branch**, `main`, `/ (root)` (or use your existing Pages workflow).
-4. Open https://nathanielbutts.github.io/netcalendar/ after deployment.
-
-## Editing
-
-You can edit `nets.json` in any text editor or use the site's **Add net** / **Manage nets** interface. Browser edits are stored in localStorage on that device; they do **not** modify the GitHub repository. Click **Download nets.json**, then upload and commit the replacement on GitHub to publish updates. Visitors see published data unless they have saved a browser override.
-
-## JSON format
+Each entry defines the **first date**, **wall-clock start time**, and **IANA time zone** in which its recurrence is scheduled. UTC calendar positions are calculated separately for every occurrence, so `America/Chicago` follows daylight saving time while `UTC` stays on UTC.
 
 ```json
 {
-  "version": 1,
+  "version": 2,
   "nets": [
     {
-      "id": "unique-name",
-      "name": "Example Net",
-      "frequency": "147.330 MHz / PL 100.0 Hz",
-      "mode": "FM",
-      "notes": "Winlink: example@winlink.org",
-      "startUtc": "23:00",
+      "id": "demo-net", "name": "Example Sunday Net", "frequency": "147.330 MHz",
+      "mode": "FM", "notes": "PL 107.2",
+      "startDate": "2026-11-29", "startTime": "20:00", "timeZone": "America/Chicago",
       "durationMinutes": 60,
-      "recurrence": { "type": "weekdays", "days": [0, 3, 6] },
-      "enabled": true
+      "recurrence": {"type":"weekdays", "days":[0]}, "enabled": true
     }
   ]
 }
 ```
 
-- Weekday numbers are **UTC**: 0 Sunday, 1 Monday, ... 6 Saturday.
-- Daily: `{ "type": "daily" }`.
-- Selected weekdays: `{ "type": "weekdays", "days": [1, 3, 5] }`.
-- Monthly nth weekday: `{ "type": "monthly", "ordinal": 2, "weekday": 4 }` (second Thursday).
-- Last weekday of month: `{ "type": "monthly", "ordinal": -1, "weekday": 5 }`.
-- Fifth weekday: `ordinal: 5` (only months with a fifth occurrence).
-- Each record's `startUtc` is a fixed UTC clock time. The web editor can accept local times and convert them into UTC using the local offset on the currently selected date. If you need a net to always run at the same *local time* across daylight-saving changes, it needs a time-zone-aware recurrence rather than a fixed UTC time.
-- Maximum individual duration: 1440 minutes (24 hours).
+`recurrence.type` can be `once`, `daily`, `weekdays` (with `days`, Sunday=0 to Saturday=6), or `monthly` (with `ordinal` 1–5 or -1 for last, plus `weekday` 0–6). First date defines the earliest scheduled local date. For `once`, that exact local date is used. The time zone applies to the date, weekday, and time; it is not the browser viewer's zone.
 
-## Time displays and alerts
+On an autumn clock rollback, an ambiguous wall-clock time runs at its **first** occurrence. Nonexistent times during a spring clock jump are **skipped**. Each net lasts `durationMinutes` elapsed minutes. The UTC Gantt axis remains unchanged.
 
-The timeline shows 30 continuous hours beginning with the earliest currently running net (or the current UTC hour if none is running) in Live view. The red vertical line is the live UTC time whenever within the viewed interval. Left column is sticky during horizontal scrolling. UTC dates are written alongside the hour ticks for transitions across midnight. Live/Now resets the timeline. Previous/Next browse UTC calendar dates.
+## Legacy migration
 
-The **15-minute alerts** option displays a notification within the page when a net approaches. The page must remain open; this is not a desktop push notification or a background notification service.
+The provided `nets.json` was migrated from v1 (`startUtc` only). Because old records have no original time-zone information, all **30 records are preserved as UTC**, with start date `2000-01-01` to keep their existing repeating days active. For nets that really follow Central/Eastern/etc. local times, **edit each affected net** and set the actual schedule date, wall-clock time, and IANA time zone. The old file is also included in the ZIP as `nets-v1-backup.json`. The new site can still import legacy records: they are interpreted as UTC, never guessed into another zone.
 
-The example nets are fictional placeholders, not verified on-air nets.
+## Add/edit and publish
+
+Open the calendar and choose **Add net** or **Manage nets**; choose the first date, time, zone and recurrence. **Download nets.json** and commit it to the repository. Browser edits stay in browser storage until published. The new edition uses a `v2` browser storage key, so it does not silently override the new JSON with previously saved `v1` browser edits. To reload the published schedule, click **Discard browser edits**.
+
+Alternatively, run `python3 add_net.py` in the repository directory (Python 3.9+ with IANA zone database). Commit and push updated `nets.json`.
+
+## Deploy
+
+Upload/replace `index.html`, `nets.json`, `add_net.py`, and optionally `README.md` in the `netcalendar` repository and push to main. Keep `nets-v1-backup.json` for reference only. GitHub Pages should serve the site from repository root. Hard refresh after deployment.
