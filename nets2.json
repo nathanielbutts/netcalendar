@@ -1,0 +1,307 @@
+{
+  "version": 2,
+  "nets": [
+    {
+      "id": "net-06f9858c-8123-474a-b15f-bd7f1c9ea32c",
+      "name": "Winlink Wednesday ICS-213",
+      "frequency": "KN4LQN",
+      "mode": "Digital",
+      "notes": "Subject: Winlink Wednesday Check-In\nMessage body: call sign, first name, city or town, county, state (HF or VHF, etc.)\n\nhttps://winlinkwednesday.net/reminder.html\n",
+      "startDate": "2000-01-01",
+      "startTime": "13:00",
+      "timeZone": "UTC",
+      "durationMinutes": 1440,
+      "recurrence": {
+        "type": "monthly",
+        "ordinal": 3,
+        "weekday": 3
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-a11e63ca-e4bc-4459-bad9-b28358c3d00a",
+      "name": "Winlink Wednesday Basic Plus Weather",
+      "frequency": "",
+      "mode": "Digital",
+      "notes": "To: KN4LQN\nSubject: Winlink Wednesday Check-In\nMessage body:\ncall sign, first name, city or town, county, state (HF or VHF, etc.)\nStandard check-in message body example:\nKW6GB, Greg, Front Royal, Warren, VA (HF)\nWeather Snapshot on 2nd line",
+      "startDate": "2000-01-01",
+      "startTime": "13:00",
+      "timeZone": "UTC",
+      "durationMinutes": 1440,
+      "recurrence": {
+        "type": "monthly",
+        "ordinal": 1,
+        "weekday": 3
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-f93371eb-87dc-4cc9-9422-508c2d14e863",
+      "name": "Winlink Wednesday - Basic",
+      "frequency": "",
+      "mode": "Digital",
+      "notes": "To: KN4LQN\nSubject: Winlink Wednesday Check-In\nMessage body:\ncall sign, first name, city or town, county, state (HF or VHF, etc.)\nStandard check-in message body example:\nKW6GB, Greg, Front Royal, Warren, VA (HF)",
+      "startDate": "2000-01-01",
+      "startTime": "13:00",
+      "timeZone": "UTC",
+      "durationMinutes": 1440,
+      "recurrence": {
+        "type": "monthly",
+        "ordinal": 2,
+        "weekday": 3
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-c9de1a70-c7be-4bf9-9b81-a002907223e6",
+      "name": "Winlink Wednesday Basic",
+      "frequency": "",
+      "mode": "Digital",
+      "notes": "To: KN4LQN\nSubject: Winlink Wednesday Check-In\nMessage body:\ncall sign, first name, city or town, county, state (HF or VHF, etc.)\nStandard check-in message body example:\nKW6GB, Greg, Front Royal, Warren, VA (HF)",
+      "startDate": "2000-01-01",
+      "startTime": "13:00",
+      "timeZone": "UTC",
+      "durationMinutes": 1440,
+      "recurrence": {
+        "type": "monthly",
+        "ordinal": 4,
+        "weekday": 3
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-b76abf57-bcb2-4df9-9951-f9941856a283",
+      "name": "Kentucky CW Net",
+      "frequency": "3.537",
+      "mode": "CW",
+      "notes": "",
+      "startDate": "2000-01-01",
+      "startTime": "01:00",
+      "timeZone": "UTC",
+      "durationMinutes": 60,
+      "recurrence": {
+        "type": "daily"
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-19678884-a7f5-4ccc-840b-4764ebf7be2c",
+      "name": "Woodpeckers Net",
+      "frequency": "7.242",
+      "mode": "SSB",
+      "notes": "",
+      "startDate": "2000-01-01",
+      "startTime": "12:00",
+      "timeZone": "UTC",
+      "durationMinutes": 60,
+      "recurrence": {
+        "type": "daily"
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-3e95db15-2700-487b-9b96-ac785fb48024",
+      "name": "Coastal Carolina Emergency Net",
+      "frequency": "3.907",
+      "mode": "SSB",
+      "notes": "",
+      "startDate": "2000-01-01",
+      "startTime": "23:00",
+      "timeZone": "UTC",
+      "durationMinutes": 60,
+      "recurrence": {
+        "type": "daily"
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-ab9cf878-06bc-4563-896f-e0627af2c754",
+      "name": "FISTS CW Club",
+      "frequency": "7.122",
+      "mode": "CW",
+      "notes": "• Core FISTS Frequencies: General FISTS activity and calling frequencies across bands include:\n\t• 80m: 1.808 MHz / 3.558 MHz\n\t• 40m: 7.028 MHz / 7.058 MHz\n\t• 20m: 14.058 MHz\n\t• 15m: 21.058 MHz (and 21.158 MHz Novice segment)",
+      "startDate": "2000-01-01",
+      "startTime": "00:00",
+      "timeZone": "UTC",
+      "durationMinutes": 60,
+      "recurrence": {
+        "type": "daily"
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-a1c390d79610",
+      "name": "Glasgow Net",
+      "frequency": "146.940",
+      "mode": "FM",
+      "notes": "PL114.8",
+      "startDate": "2026-11-30",
+      "startTime": "20:00",
+      "timeZone": "America/Chicago",
+      "durationMinutes": 60,
+      "recurrence": {
+        "type": "daily"
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-394c995ddac4",
+      "name": "Cane Valley Net",
+      "frequency": "146.640",
+      "mode": "FM",
+      "notes": "Negative offset, PL107.2",
+      "startDate": "2026-11-30",
+      "startTime": "20:30",
+      "timeZone": "America/Chicago",
+      "durationMinutes": 30,
+      "recurrence": {
+        "type": "daily"
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-565250f51235",
+      "name": "SCKY Simplex",
+      "frequency": "146.430",
+      "mode": "FM",
+      "notes": "",
+      "startDate": "2026-12-01",
+      "startTime": "19:30",
+      "timeZone": "America/Chicago",
+      "durationMinutes": 60,
+      "recurrence": {
+        "type": "weekdays",
+        "days": [
+          2,
+          5
+        ]
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-0c3e166f3278",
+      "name": "KY Winlink Net",
+      "frequency": "",
+      "mode": "Digital",
+      "notes": "",
+      "startDate": "2026-11-30",
+      "startTime": "19:00",
+      "timeZone": "America/Chicago",
+      "durationMinutes": 1440,
+      "recurrence": {
+        "type": "weekdays",
+        "days": [
+          1
+        ]
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-a9d7d4e60a7b",
+      "name": "WCKY ARES Net",
+      "frequency": "147.165",
+      "mode": "FM",
+      "notes": "Go back and figure out tactical vs normal",
+      "startDate": "2026-12-03",
+      "startTime": "19:30",
+      "timeZone": "America/Chicago",
+      "durationMinutes": 60,
+      "recurrence": {
+        "type": "weekdays",
+        "days": [
+          4
+        ]
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-bae8a2ffd27c",
+      "name": "SCKY 10m Net",
+      "frequency": "28.460",
+      "mode": "SSB",
+      "notes": "",
+      "startDate": "2026-12-06",
+      "startTime": "20:00",
+      "timeZone": "America/Chicago",
+      "durationMinutes": 60,
+      "recurrence": {
+        "type": "weekdays",
+        "days": [
+          0
+        ]
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-a4fbaa515b79",
+      "name": "Simpson County Net",
+      "frequency": "147.135",
+      "mode": "FM",
+      "notes": "PL136.5",
+      "startDate": "2026-12-02",
+      "startTime": "19:00",
+      "timeZone": "America/Chicago",
+      "durationMinutes": 30,
+      "recurrence": {
+        "type": "weekdays",
+        "days": [
+          2
+        ]
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-154ccd24653a",
+      "name": "Simpson County ARES Net",
+      "frequency": "442.200",
+      "mode": "FM",
+      "notes": "PL77.0",
+      "startDate": "2026-12-02",
+      "startTime": "19:30",
+      "timeZone": "America/Chicago",
+      "durationMinutes": 30,
+      "recurrence": {
+        "type": "weekdays",
+        "days": [
+          2
+        ]
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-c42f8c88f571",
+      "name": "HEART Healthcare Coalition",
+      "frequency": "147.330",
+      "mode": "FM",
+      "notes": "PL107.2",
+      "startDate": "2026-12-01",
+      "startTime": "08:30",
+      "timeZone": "America/Chicago",
+      "durationMinutes": 30,
+      "recurrence": {
+        "type": "monthly",
+        "ordinal": 1,
+        "weekday": 2
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-0add2858-419a-455c-8e11-12b4a0fbc270",
+      "name": "Logan County Weekly Net",
+      "frequency": "145.450",
+      "mode": "FM",
+      "notes": "-0.6MHz, PL77.0",
+      "startDate": "2026-12-17",
+      "startTime": "20:00",
+      "timeZone": "America/Chicago",
+      "durationMinutes": 60,
+      "recurrence": {
+        "type": "weekdays",
+        "days": [
+          4
+        ]
+      },
+      "enabled": true
+    }
+  ]
+}

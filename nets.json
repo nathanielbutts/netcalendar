@@ -8,8 +8,8 @@
       "mode": "Digital",
       "notes": "Subject: Winlink Wednesday Check-In\nMessage body: call sign, first name, city or town, county, state (HF or VHF, etc.)\n\nhttps://winlinkwednesday.net/reminder.html\n",
       "startDate": "2000-01-01",
-      "startTime": "13:00",
-      "timeZone": "UTC",
+      "startTime": "00:00",
+      "timeZone": "America/New_York",
       "durationMinutes": 1440,
       "recurrence": {
         "type": "monthly",
@@ -25,8 +25,8 @@
       "mode": "Digital",
       "notes": "To: KN4LQN\nSubject: Winlink Wednesday Check-In\nMessage body:\ncall sign, first name, city or town, county, state (HF or VHF, etc.)\nStandard check-in message body example:\nKW6GB, Greg, Front Royal, Warren, VA (HF)\nWeather Snapshot on 2nd line",
       "startDate": "2000-01-01",
-      "startTime": "13:00",
-      "timeZone": "UTC",
+      "startTime": "00:00",
+      "timeZone": "America/New_York",
       "durationMinutes": 1440,
       "recurrence": {
         "type": "monthly",
@@ -42,8 +42,8 @@
       "mode": "Digital",
       "notes": "To: KN4LQN\nSubject: Winlink Wednesday Check-In\nMessage body:\ncall sign, first name, city or town, county, state (HF or VHF, etc.)\nStandard check-in message body example:\nKW6GB, Greg, Front Royal, Warren, VA (HF)",
       "startDate": "2000-01-01",
-      "startTime": "13:00",
-      "timeZone": "UTC",
+      "startTime": "00:00",
+      "timeZone": "America/New_York",
       "durationMinutes": 1440,
       "recurrence": {
         "type": "monthly",
@@ -59,8 +59,8 @@
       "mode": "Digital",
       "notes": "To: KN4LQN\nSubject: Winlink Wednesday Check-In\nMessage body:\ncall sign, first name, city or town, county, state (HF or VHF, etc.)\nStandard check-in message body example:\nKW6GB, Greg, Front Royal, Warren, VA (HF)",
       "startDate": "2000-01-01",
-      "startTime": "13:00",
-      "timeZone": "UTC",
+      "startTime": "00:00",
+      "timeZone": "America/New_York",
       "durationMinutes": 1440,
       "recurrence": {
         "type": "monthly",
@@ -72,12 +72,12 @@
     {
       "id": "net-b76abf57-bcb2-4df9-9951-f9941856a283",
       "name": "Kentucky CW Net",
-      "frequency": "3.537",
+      "frequency": "3.599",
       "mode": "CW",
       "notes": "",
       "startDate": "2000-01-01",
-      "startTime": "01:00",
-      "timeZone": "UTC",
+      "startTime": "07:00",
+      "timeZone": "America/Chicago",
       "durationMinutes": 60,
       "recurrence": {
         "type": "daily"
@@ -215,24 +215,6 @@
       "enabled": true
     },
     {
-      "id": "net-bc159094587e",
-      "name": "Logan County Net",
-      "frequency": "145.450",
-      "mode": "FM",
-      "notes": "PL77.0",
-      "startDate": "2026-12-03",
-      "startTime": "20:00",
-      "timeZone": "America/Chicago",
-      "durationMinutes": 60,
-      "recurrence": {
-        "type": "weekdays",
-        "days": [
-          4
-        ]
-      },
-      "enabled": true
-    },
-    {
       "id": "net-bae8a2ffd27c",
       "name": "SCKY 10m Net",
       "frequency": "28.460",
@@ -263,7 +245,7 @@
       "recurrence": {
         "type": "weekdays",
         "days": [
-          2
+          3
         ]
       },
       "enabled": true
@@ -281,7 +263,7 @@
       "recurrence": {
         "type": "weekdays",
         "days": [
-          2
+          3
         ]
       },
       "enabled": true
@@ -296,6 +278,41 @@
       "startTime": "08:30",
       "timeZone": "America/Chicago",
       "durationMinutes": 30,
+      "recurrence": {
+        "type": "monthly",
+        "ordinal": 1,
+        "weekday": 2
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-0add2858-419a-455c-8e11-12b4a0fbc270",
+      "name": "Logan County Weekly Net",
+      "frequency": "145.450",
+      "mode": "FM",
+      "notes": "-0.6MHz, PL77.0",
+      "startDate": "2026-12-17",
+      "startTime": "20:00",
+      "timeZone": "America/Chicago",
+      "durationMinutes": 60,
+      "recurrence": {
+        "type": "weekdays",
+        "days": [
+          4
+        ]
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-3a3d43b9-55f9-4b4d-8c9b-dea5ab09eeee",
+      "name": "HEART Healthcare Coallition",
+      "frequency": "147.330",
+      "mode": "FM",
+      "notes": "",
+      "startDate": "2026-12-01",
+      "startTime": "08:30",
+      "timeZone": "America/Chicago",
+      "durationMinutes": 60,
       "recurrence": {
         "type": "monthly",
         "ordinal": 1,
