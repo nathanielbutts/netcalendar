@@ -106,8 +106,8 @@
       "mode": "SSB",
       "notes": "",
       "startDate": "2000-01-01",
-      "startTime": "23:00",
-      "timeZone": "UTC",
+      "startTime": "18:00",
+      "timeZone": "America/Chicago",
       "durationMinutes": 60,
       "recurrence": {
         "type": "daily"
@@ -317,6 +317,24 @@
         "type": "monthly",
         "ordinal": 1,
         "weekday": 2
+      },
+      "enabled": true
+    },
+    {
+      "id": "net-851aa8da-b6ac-49f2-bb3d-da1f8477f690",
+      "name": "Kentucky Emergency Net",
+      "frequency": "3.9725",
+      "mode": "SSB",
+      "notes": "",
+      "startDate": "2026-12-14",
+      "startTime": "18:30",
+      "timeZone": "America/Chicago",
+      "durationMinutes": 60,
+      "recurrence": {
+        "type": "weekdays",
+        "days": [
+          1
+        ]
       },
       "enabled": true
     }
